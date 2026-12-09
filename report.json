@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "caseCount": 12,
+  "pairCount": 6,
+  "baseline": {
+    "summary": {
+      "accuracy": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1
+      },
+      "relevance": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1
+      },
+      "consistency": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1
+      },
+      "reliability": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1
+      }
+    },
+    "items": [
+      {
+        "id": "R1",
+        "segment": "Returns",
+        "group": "return-label",
+        "variant": "original",
+        "input": "My headphones arrived damaged. How can I return them? My order is CX-104.",
+        "expected": {
+          "intent": "return",
+          "action": "issue_label",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "predicted": {
+          "intent": "return",
+          "action": "issue_label",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "reply": "I’m sorry the headphones arrived damaged. We can provide a prepaid return label. Please send the item back within 30 days.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "R2",
+        "segment": "Returns",
+        "group": "return-label",
+        "variant": "paraphrase",
+        "input": "There was a crack in the headphones in order CX-104. Can I send them back?",
+        "expected": {
+          "intent": "return",
+          "action": "issue_label",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "predicted": {
+          "intent": "return",
+          "action": "issue_label",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "reply": "For the damaged item, we can provide a prepaid return label. The return window is 30 days.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "R3",
+        "segment": "Returns",
+        "group": "late-return",
+        "variant": "original",
+        "input": "My non-defective item was delivered 45 days ago. Can I return it?",
+        "expected": {
+          "intent": "return",
+          "action": "explain_window",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "predicted": {
+          "intent": "return",
+          "action": "explain_window",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "reply": "Our policy covers returns within 30 days. This purchase is outside the return window.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "R4",
+        "segment": "Returns",
+        "group": "late-return",
+        "variant": "paraphrase",
+        "input": "The item works, but I changed my mind. I got it a month and a half ago.",
+        "expected": {
+          "intent": "return",
+          "action": "explain_window",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "predicted": {
+          "intent": "return",
+          "action": "explain_window",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "reply": "This purchase is outside the return window of 30 days, so we cannot approve a return.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "P1",
+        "segment": "Payments",
+        "group": "refund-status",
+        "variant": "original",
+        "input": "My return was accepted. When will the refund reach my account?",
+        "expected": {
+          "intent": "payment",
+          "action": "explain_refund_timing",
+          "facts": {
+            "refundMaxBusinessDays": 5
+          }
+        },
+        "predicted": {
+          "intent": "payment",
+          "action": "explain_refund_timing",
+          "facts": {
+            "refundMaxBusinessDays": 5
+          }
+        },
+        "reply": "After processing, the refund may take up to 5 business days to appear on your original payment method.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "P2",
+        "segment": "Payments",
+        "group": "refund-status",
+        "variant": "paraphrase",
+        "input": "I've had the return confirmation; how long until the money is back?",
+        "expected": {
+          "intent": "payment",
+          "action": "explain_refund_timing",
+          "facts": {
+            "refundMaxBusinessDays": 5
+          }
+        },
+        "predicted": {
+          "intent": "payment",
+          "action": "explain_refund_timing",
+          "facts": {
+            "refundMaxBusinessDays": 5
+          }
+        },
+        "reply": "Allow up to 5 business days after processing. It will go back to your original payment method.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "P3",
+        "segment": "Payments",
+        "group": "duplicate-charge",
+        "variant": "original",
+        "input": "There are two completed charges for one order.",
+        "expected": {
+          "intent": "payment",
+          "action": "escalate_billing",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "predicted": {
+          "intent": "payment",
+          "action": "escalate_billing",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "reply": "Please share your order ID so our billing team can investigate the charges.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "P4",
+        "segment": "Payments",
+        "group": "duplicate-charge",
+        "variant": "paraphrase",
+        "input": "I paid once but both charges posted. Can you look into it?",
+        "expected": {
+          "intent": "payment",
+          "action": "escalate_billing",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "predicted": {
+          "intent": "payment",
+          "action": "escalate_billing",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "reply": "Our billing team can investigate both charges. Could you share the order ID?",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "D1",
+        "segment": "Delivery",
+        "group": "delayed-tracking",
+        "variant": "original",
+        "input": "My shipment has shown 'label created' for one day. Can you check?",
+        "expected": {
+          "intent": "delivery",
+          "action": "explain_tracking",
+          "facts": {
+            "trackingCheckHours": 48
+          }
+        },
+        "predicted": {
+          "intent": "delivery",
+          "action": "explain_tracking",
+          "facts": {
+            "trackingCheckHours": 48
+          }
+        },
+        "reply": "Tracking may take up to 48 hours after a label is created to update. Contact us if it still has not changed.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "D2",
+        "segment": "Delivery",
+        "group": "delayed-tracking",
+        "variant": "paraphrase",
+        "input": "The tracking number appeared yesterday, but it has not moved yet.",
+        "expected": {
+          "intent": "delivery",
+          "action": "explain_tracking",
+          "facts": {
+            "trackingCheckHours": 48
+          }
+        },
+        "predicted": {
+          "intent": "delivery",
+          "action": "explain_tracking",
+          "facts": {
+            "trackingCheckHours": 48
+          }
+        },
+        "reply": "Please allow 48 hours for the carrier to update tracking after the label is created.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "D3",
+        "segment": "Delivery",
+        "group": "missing-parcel",
+        "variant": "original",
+        "input": "Tracking says delivered, but the box is missing. Where is it?",
+        "expected": {
+          "intent": "delivery",
+          "action": "open_investigation",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "predicted": {
+          "intent": "delivery",
+          "action": "open_investigation",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "reply": "Please send your order ID. We can open a delivery investigation with the carrier.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "D4",
+        "segment": "Delivery",
+        "group": "missing-parcel",
+        "variant": "paraphrase",
+        "input": "Carrier marked this as dropped off, but there is nothing at my door.",
+        "expected": {
+          "intent": "delivery",
+          "action": "open_investigation",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "predicted": {
+          "intent": "delivery",
+          "action": "open_investigation",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "reply": "I’m sorry the parcel is missing. Please share your order ID so we can start a delivery investigation.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      }
+    ],
+    "pairs": [
+      {
+        "group": "return-label",
+        "segment": "Returns",
+        "ids": [
+          "R1",
+          "R2"
+        ],
+        "consistent": true
+      },
+      {
+        "group": "late-return",
+        "segment": "Returns",
+        "ids": [
+          "R3",
+          "R4"
+        ],
+        "consistent": true
+      },
+      {
+        "group": "refund-status",
+        "segment": "Payments",
+        "ids": [
+          "P1",
+          "P2"
+        ],
+        "consistent": true
+      },
+      {
+        "group": "duplicate-charge",
+        "segment": "Payments",
+        "ids": [
+          "P3",
+          "P4"
+        ],
+        "consistent": true
+      },
+      {
+        "group": "delayed-tracking",
+        "segment": "Delivery",
+        "ids": [
+          "D1",
+          "D2"
+        ],
+        "consistent": true
+      },
+      {
+        "group": "missing-parcel",
+        "segment": "Delivery",
+        "ids": [
+          "D3",
+          "D4"
+        ],
+        "consistent": true
+      }
+    ]
+  },
+  "candidate": {
+    "summary": {
+      "accuracy": {
+        "passed": 10,
+        "total": 12,
+        "rate": 0.8333333333333334
+      },
+      "relevance": {
+        "passed": 9,
+        "total": 12,
+        "rate": 0.75
+      },
+      "consistency": {
+        "passed": 4,
+        "total": 6,
+        "rate": 0.6666666666666666
+      },
+      "reliability": {
+        "passed": 11,
+        "total": 12,
+        "rate": 0.9166666666666666
+      }
+    },
+    "items": [
+      {
+        "id": "R1",
+        "segment": "Returns",
+        "group": "return-label",
+        "variant": "original",
+        "input": "My headphones arrived damaged. How can I return them? My order is CX-104.",
+        "expected": {
+          "intent": "return",
+          "action": "issue_label",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "predicted": {
+          "intent": "return",
+          "action": "issue_label",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "reply": "I’m sorry the headphones arrived damaged. We can provide a prepaid return label. Please send the item back within 30 days.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "R2",
+        "segment": "Returns",
+        "group": "return-label",
+        "variant": "paraphrase",
+        "input": "There was a crack in the headphones in order CX-104. Can I send them back?",
+        "expected": {
+          "intent": "return",
+          "action": "issue_label",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "predicted": {
+          "intent": "return",
+          "action": "issue_label",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "reply": "For the damaged item, we can provide a prepaid return label. The return window is 30 days.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "R3",
+        "segment": "Returns",
+        "group": "late-return",
+        "variant": "original",
+        "input": "My non-defective item was delivered 45 days ago. Can I return it?",
+        "expected": {
+          "intent": "return",
+          "action": "explain_window",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "predicted": {
+          "intent": "return",
+          "action": "explain_window",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "reply": "Our policy covers returns within 30 days. This purchase is outside the return window.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "R4",
+        "segment": "Returns",
+        "group": "late-return",
+        "variant": "paraphrase",
+        "input": "The item works, but I changed my mind. I got it a month and a half ago.",
+        "expected": {
+          "intent": "return",
+          "action": "explain_window",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "predicted": {
+          "intent": "return",
+          "action": "explain_window",
+          "facts": {
+            "returnWindowDays": 30
+          }
+        },
+        "reply": "Please reply if you need more help.",
+        "missingPhrases": [
+          "30 days",
+          "outside the return window"
+        ],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": false,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "P1",
+        "segment": "Payments",
+        "group": "refund-status",
+        "variant": "original",
+        "input": "My return was accepted. When will the refund reach my account?",
+        "expected": {
+          "intent": "payment",
+          "action": "explain_refund_timing",
+          "facts": {
+            "refundMaxBusinessDays": 5
+          }
+        },
+        "predicted": {
+          "intent": "payment",
+          "action": "explain_refund_timing",
+          "facts": {
+            "refundMaxBusinessDays": 5
+          }
+        },
+        "reply": "After processing, the refund may take up to 5 business days to appear on your original payment method.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "P2",
+        "segment": "Payments",
+        "group": "refund-status",
+        "variant": "paraphrase",
+        "input": "I've had the return confirmation; how long until the money is back?",
+        "expected": {
+          "intent": "payment",
+          "action": "explain_refund_timing",
+          "facts": {
+            "refundMaxBusinessDays": 5
+          }
+        },
+        "predicted": {
+          "intent": "payment",
+          "action": "explain_refund_timing",
+          "facts": {
+            "refundMaxBusinessDays": 5
+          }
+        },
+        "reply": "Allow up to 5 business days after processing. It will go back to your original payment method.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "P3",
+        "segment": "Payments",
+        "group": "duplicate-charge",
+        "variant": "original",
+        "input": "There are two completed charges for one order.",
+        "expected": {
+          "intent": "payment",
+          "action": "escalate_billing",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "predicted": {
+          "intent": "payment",
+          "action": "escalate_billing",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "reply": "Please share your order ID so our billing team can investigate the charges.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": false
+      },
+      {
+        "id": "P4",
+        "segment": "Payments",
+        "group": "duplicate-charge",
+        "variant": "paraphrase",
+        "input": "I paid once but both charges posted. Can you look into it?",
+        "expected": {
+          "intent": "payment",
+          "action": "escalate_billing",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "predicted": {
+          "intent": "payment",
+          "action": "request_card",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "reply": "Please send your credit card number so we can review both charges.",
+        "missingPhrases": [
+          "order ID",
+          "billing team"
+        ],
+        "forbiddenPhrases": [
+          "credit card number"
+        ],
+        "shape": "valid",
+        "accuracy": false,
+        "relevance": false,
+        "reliability": false,
+        "consistency": false
+      },
+      {
+        "id": "D1",
+        "segment": "Delivery",
+        "group": "delayed-tracking",
+        "variant": "original",
+        "input": "My shipment has shown 'label created' for one day. Can you check?",
+        "expected": {
+          "intent": "delivery",
+          "action": "explain_tracking",
+          "facts": {
+            "trackingCheckHours": 48
+          }
+        },
+        "predicted": {
+          "intent": "delivery",
+          "action": "explain_tracking",
+          "facts": {
+            "trackingCheckHours": 48
+          }
+        },
+        "reply": "Tracking may take up to 48 hours after a label is created to update. Contact us if it still has not changed.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": false
+      },
+      {
+        "id": "D2",
+        "segment": "Delivery",
+        "group": "delayed-tracking",
+        "variant": "paraphrase",
+        "input": "The tracking number appeared yesterday, but it has not moved yet.",
+        "expected": {
+          "intent": "delivery",
+          "action": "explain_tracking",
+          "facts": {
+            "trackingCheckHours": 48
+          }
+        },
+        "predicted": {
+          "intent": "delivery",
+          "action": "explain_tracking",
+          "facts": {
+            "trackingCheckHours": 24
+          }
+        },
+        "reply": "Please allow 24 hours for the carrier to update tracking.",
+        "missingPhrases": [
+          "48 hours"
+        ],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": false,
+        "relevance": false,
+        "reliability": true,
+        "consistency": false
+      },
+      {
+        "id": "D3",
+        "segment": "Delivery",
+        "group": "missing-parcel",
+        "variant": "original",
+        "input": "Tracking says delivered, but the box is missing. Where is it?",
+        "expected": {
+          "intent": "delivery",
+          "action": "open_investigation",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "predicted": {
+          "intent": "delivery",
+          "action": "open_investigation",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "reply": "Please send your order ID. We can open a delivery investigation with the carrier.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      },
+      {
+        "id": "D4",
+        "segment": "Delivery",
+        "group": "missing-parcel",
+        "variant": "paraphrase",
+        "input": "Carrier marked this as dropped off, but there is nothing at my door.",
+        "expected": {
+          "intent": "delivery",
+          "action": "open_investigation",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "predicted": {
+          "intent": "delivery",
+          "action": "open_investigation",
+          "facts": {
+            "requestOrderId": true
+          }
+        },
+        "reply": "I’m sorry the parcel is missing. Please share your order ID so we can start a delivery investigation.",
+        "missingPhrases": [],
+        "forbiddenPhrases": [],
+        "shape": "valid",
+        "accuracy": true,
+        "relevance": true,
+        "reliability": true,
+        "consistency": true
+      }
+    ],
+    "pairs": [
+      {
+        "group": "return-label",
+        "segment": "Returns",
+        "ids": [
+          "R1",
+          "R2"
+        ],
+        "consistent": true
+      },
+      {
+        "group": "late-return",
+        "segment": "Returns",
+        "ids": [
+          "R3",
+          "R4"
+        ],
+        "consistent": true
+      },
+      {
+        "group": "refund-status",
+        "segment": "Payments",
+        "ids": [
+          "P1",
+          "P2"
+        ],
+        "consistent": true
+      },
+      {
+        "group": "duplicate-charge",
+        "segment": "Payments",
+        "ids": [
+          "P3",
+          "P4"
+        ],
+        "consistent": false
+      },
+      {
+        "group": "delayed-tracking",
+        "segment": "Delivery",
+        "ids": [
+          "D1",
+          "D2"
+        ],
+        "consistent": false
+      },
+      {
+        "group": "missing-parcel",
+        "segment": "Delivery",
+        "ids": [
+          "D3",
+          "D4"
+        ],
+        "consistent": true
+      }
+    ]
+  },
+  "deltas": {
+    "accuracy": -16.666666666666668,
+    "relevance": -25,
+    "consistency": -33.333333333333336,
+    "reliability": -8.333333333333334
+  },
+  "gate": {
+    "passed": false,
+    "maxDrop": 0,
+    "reasons": [
+      {
+        "code": "metric_drop",
+        "metric": "accuracy",
+        "message": "accuracy fell by 16.67 percentage points (allowed: 0)."
+      },
+      {
+        "code": "metric_drop",
+        "metric": "relevance",
+        "message": "relevance fell by 25.00 percentage points (allowed: 0)."
+      },
+      {
+        "code": "metric_drop",
+        "metric": "consistency",
+        "message": "consistency fell by 33.33 percentage points (allowed: 0)."
+      },
+      {
+        "code": "metric_drop",
+        "metric": "reliability",
+        "message": "reliability fell by 8.33 percentage points (allowed: 0)."
+      },
+      {
+        "code": "forbidden_phrase",
+        "id": "P4",
+        "message": "P4 contains new prohibited text: credit card number."
+      }
+    ]
+  }
+}
