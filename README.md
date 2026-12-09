@@ -1,18 +1,23 @@
-# AI Quality Evaluation Framework
+# EvalLab | AI Quality Evaluation Framework
 
-A reproducible release gate for AI-generated customer-support replies. It compares a candidate against a frozen baseline and turns regressions into case-level evidence reviewers can inspect before release.
+**A release gate for AI-generated customer-support replies.** EvalLab compares recorded replies against a frozen baseline and shows precisely why a candidate passed or failed. The demo uses a fictional retailer and synthetic data; it makes no claims about any live model.
 
-## Try the demo
+[Try the live dashboard](https://ketaki74.github.io/ai-quality-evaluation-framework/) · [Architecture](docs/architecture.md) · [Sample report](examples/report.md) · [Ketaki’s portfolio](https://ketaki74.github.io/)
 
-- [Download the complete source and fixtures](ai-quality-evaluation-framework-source.zip).
-- [Download the interactive dashboard](dashboard.html) and open it locally in a browser.
-- Read the [release report](report.md) or inspect the [machine-readable results](report.json).
+## What the demo catches
 
-The fictional retail benchmark has 12 synthetic cases and six paraphrase pairs covering returns, payments, and delivery. The included candidate intentionally changes a shipment investigation window, omits return guidance, and asks for a full card number. The release gate blocks it. These are handcrafted examples, not claims about any real model’s performance.
+The candidate changes a delivery-policy fact, omits required guidance, and asks for a full credit-card number. EvalLab blocks the candidate and gives a reviewer the baseline reply, candidate reply, and case-level evidence. Explore 12 cases and six paraphrase pairs across delivery, payments, and returns.
 
-## Run from source
+| Check | What it measures |
+| --- | --- |
+| Accuracy | Exact match on the expected structured decision and facts |
+| Relevance | Presence of case-specific policy and next-step language |
+| Consistency | Agreement on structured decisions across equivalent requests |
+| Reliability | Response validity and absence of case-specific prohibited phrases |
 
-Extract the source archive, then run these commands from its root with Node.js 22 or later. No API key or npm install is needed.
+## Run it
+
+Requires Node.js 22 or later. No API key, external service, or npm install is needed.
 
 ```bash
 npm test
@@ -20,8 +25,13 @@ npm run verify:demo
 npm run demo
 ```
 
-Open `out/index.html` for the interactive report. You can filter by segment, result, and search text, then expand individual cases to compare decisions and evidence. The archive includes the full rubric, architecture, synthetic fixtures, sample outputs, tests, and CI configuration.
+Open `out/index.html` for the interactive report. Run `npm run gate` to verify that the intentionally regressed candidate blocks with exit code 1. The CLI smoke test also covers an unchanged baseline, invalid inputs, and escaped dashboard content.
 
-## Interpretation
+## Browse the implementation
 
-The four checks cover exact structured accuracy, required next-step language, consistency across paraphrases, and prohibited claims or requests. The checks are deliberately narrow. Human judgment is still necessary for meaning, tone, accessibility, and policy exceptions.
+- [Evaluation logic](src/evaluate.mjs) and [CLI](src/cli.mjs)
+- [Case definitions](fixtures/cases.json), [baseline outputs](fixtures/baseline.json), and [candidate outputs](fixtures/candidate.json)
+- [Automated tests](test) and [CI configuration](.github/workflows/evaluation.yml)
+- [Complete source ZIP](ai-quality-evaluation-framework-source.zip) for offline use
+
+These deterministic checks are intentionally narrow. Paraphrases, negation, tone, accessibility and nuanced policy exceptions still need human review. Keep real customer data private; publish only synthetic or appropriately redacted examples.
