@@ -1,0 +1,47 @@
+name: Import verified EvalLab source
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.repository == 'Ketaki74/ai-quality-evaluation-framework' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Materialize reviewed source without overwriting existing files
+        run: |
+          echo 'f7d2ae50ded9697839a53f4eaf29ab907f9acf991048630de01592a5c4d04642  ai-quality-evaluation-framework-source.zip' | sha256sum --check --strict
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          paths = (
+              '.gitignore', 'docs/architecture.md',
+              'examples/dashboard.html', 'examples/report.json', 'examples/report.md',
+              'fixtures/baseline.json', 'fixtures/candidate.json', 'fixtures/cases.json',
+              'package.json', 'scripts/verify-demo.mjs', 'scripts/verify_dashboard.py',
+              'src/cli.mjs', 'src/dashboard.html', 'src/evaluate.mjs',
+              'test/dashboard.test.mjs', 'test/evaluate.test.mjs',
+          )
+          with ZipFile('ai-quality-evaluation-framework-source.zip') as archive:
+              payload = {name: archive.read(name) for name in paths}
+          payload['docs/index.html'] = payload['examples/dashboard.html']
+          payload['docs/.nojekyll'] = b''
+          for name, data in payload.items():
+              path = Path(name)
+              if path.exists() and path.read_bytes() != data:
+                  raise SystemExit(f'Refusing to overwrite {name}')
+          for name, data in payload.items():
+              path = Path(name)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(data)
+          PY
+      - name: Commit only the imported paths
+        run: |
+          git add -- .gitignore docs examples fixtures package.json scripts src test
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish browsable EvalLab source and dashboard'
+          git push origin HEAD:main
