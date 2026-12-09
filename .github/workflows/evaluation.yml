@@ -1,0 +1,22 @@
+name: Evaluation checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        node-version: [22, 24]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
+      - run: npm run verify:demo
+      - run: npm run demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evallab-reports-node-${{ matrix.node-version }}
+          path: out/
