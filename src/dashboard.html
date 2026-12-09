@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Reply Evaluation | AI Quality Lab</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--paper:#f5f4ef;--ink:#17263a;--muted:#4e5e70;--navy:#172b44;--blue:#c9dcee;--line:#d5dce1;--bad:#922e28;--badbg:#fcece8;--ok:#155748;--okbg:#e6f4ee;--focus:#2d69ab}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1120px,100% - 48px);margin:auto}header{background:var(--navy);color:white;padding:28px 0 42px}.brand,.eyebrow{font-size:.77rem;letter-spacing:.13em;font-weight:750;text-transform:uppercase}.brand{border-bottom:1px solid #52617a;padding-bottom:18px;color:var(--blue)}.intro{padding-top:27px;display:flex;align-items:flex-end;justify-content:space-between;gap:25px}h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:500;letter-spacing:-.025em}h1{font-size:clamp(2.4rem,5vw,4.35rem);margin:.21em 0 .19em}h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0}.subtitle{margin:0;color:#d4e0ea}.scope{font-size:.83rem;color:#d4e0ea;white-space:nowrap}main{padding:27px 0 38px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:11px}.card{padding:16px}.label{font-size:.81rem;color:var(--muted);font-weight:750}.value{font-size:2rem;font-weight:700;letter-spacing:-.055em;font-variant-numeric:tabular-nums;margin:4px 0}.meta{margin:0;color:var(--muted);font-size:.82rem}.negative{color:var(--bad);font-weight:700}.positive{color:var(--ok);font-weight:700}
+.panel{padding:20px;margin-top:18px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:14px}.badge{display:inline-block;border-radius:20px;padding:4px 10px;font-size:.81rem;white-space:nowrap;font-weight:750;background:var(--okbg);color:var(--ok)}.badge.fail{background:var(--badbg);color:var(--bad)}.panel ul{padding-left:22px;margin-bottom:0}.panel li+li{margin-top:5px}.muted{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:12px;margin:17px 0 13px}.controls label{font-size:.82rem;font-weight:750;display:flex;flex-direction:column;gap:3px}.controls select,.controls input{font:inherit;border:1px solid #aeb9c4;border-radius:6px;padding:8px 10px;background:white;color:var(--ink);min-height:42px}.controls input{min-width:min(240px,72vw)}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.scroller{overflow:auto}.scroller:focus-visible{outline-offset:0}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}thead th{background:#edf1f4;font-size:.79rem;letter-spacing:.03em}.rowhead{white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:10px 11px}tbody tr:last-child>*{border-bottom:0}.check{font-weight:650;color:var(--ok)}.check.fail{color:var(--bad)}details summary{cursor:pointer;color:#285884;font-weight:700}details p{max-width:62ch;margin:.5rem 0}.detail-grid{display:grid;gap:10px;margin-top:9px}.detail-grid span{font-size:.82rem;color:var(--muted)}pre{font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;margin:0;padding:8px;background:#f0f3f6;border-radius:4px}footer{margin-top:21px;color:var(--muted);font-size:.85rem}.skip{position:absolute;transform:translateY(-200%);background:white;padding:.6rem;z-index:5}.skip:focus{transform:none}
+@media(max-width:720px){.metrics{grid-template-columns:1fr 1fr}.wrap{width:calc(100% - 28px)}.intro{display:block}.scope{margin-top:13px}.controls label:last-child{flex-basis:100%}.panel{padding:14px}.card{padding:12px}}@media(max-width:350px){.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to evaluation results</a>
+<header><div class="wrap"><div class="brand">AI Quality Lab / Evaluation report</div><div class="intro"><div><div class="eyebrow">Release quality · Candidate vs. baseline</div><h1>Support Reply Evaluation</h1><p class="subtitle">Measure whether AI-generated replies are correct, relevant and safe to ship.</p></div><div class="scope" id="scope"></div></div></div></header>
+<main id="main" class="wrap">
+<section aria-label="Quality scores" class="metrics" id="metrics"></section>
+<section class="panel" aria-labelledby="gate-title"><div class="panelhead"><h2 id="gate-title">Regression gate</h2><span class="badge" id="gate"></span></div><ul id="reasons"></ul></section>
+<section class="panel" aria-labelledby="explorer-title">
+<div class="panelhead"><h2 id="explorer-title">Case explorer</h2><output id="count" aria-live="polite"></output></div>
+<div class="controls">
+<label>Segment<select id="segment"><option value="">All segments</option></select></label>
+<label>Result<select id="result"><option value="">All cases</option><option value="regressed">Regressed checks</option><option value="failure">Any candidate failure</option><option value="pass">All candidate checks passed</option></select></label>
+<label>Search<input type="search" id="search" placeholder="Case ID, customer message…"></label>
+</div>
+<div class="scroller" role="region" aria-label="Scrollable evaluation cases" tabindex="0">
+<table><thead><tr><th scope="col">Case</th><th scope="col">Segment</th><th scope="col">Accuracy</th><th scope="col">Relevance</th><th scope="col">Consistency</th><th scope="col">Reliability</th><th scope="col">Details</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</section>
+<footer>These deterministic checks cover the supplied labels and phrases. Review tone, meaning and edge cases with a human before shipping. This dashboard does not contact an external service.</footer>
+</main>
+<script type="application/json" id="evaluation-report">/*__REPORT_JSON__*/</script>
+<script>
+'use strict';
+const r = JSON.parse(document.getElementById('evaluation-report').textContent);
+const cols = ['accuracy','relevance','consistency','reliability'];
+const $ = id => document.getElementById(id);
+function el(tag, value = '', cls = '') {
+  const e = document.createElement(tag); e.textContent = value; if (cls) e.className = cls; return e;
+}
+const fmt = n => (n*100).toFixed(1)+'%';
+const pp = n => (n>0?'+':'')+n.toFixed(1)+' pp';
+const title = s => s[0].toUpperCase()+s.slice(1);
+$('scope').textContent = r.caseCount+' cases / '+r.pairCount+' paraphrase pairs';
+for (const key of cols) {
+  const a = r.baseline.summary[key], b = r.candidate.summary[key], d = r.deltas[key];
+  const card = el('article','','card');
+  const footer = el('p','Baseline '+fmt(a.rate)+' · ','meta');
+  footer.append(el('span',pp(d),d<0?'negative':d>0?'positive':''));
+  card.append(el('div',title(key),'label'),el('div',fmt(b.rate),'value'),el('p',b.passed+' of '+b.total+' checks','meta'),footer);
+  $('metrics').append(card);
+}
+$('gate').textContent = r.gate.passed ? 'Pass' : 'Blocked';
+$('gate').classList.toggle('fail',!r.gate.passed);
+for (const reason of r.gate.reasons.length ? r.gate.reasons : [{message:'No blocked regressions.'}]) {
+  $('reasons').append(el('li',reason.message));
+}
+for (const s of [...new Set(r.candidate.items.map(x=>x.segment))].sort()) {
+  const opt = el('option',s); opt.value=s; $('segment').append(opt);
+}
+const before = new Map(r.baseline.items.map(x=>[x.id,x]));
+function render() {
+  const filter = $('search').value.toLowerCase().trim();
+  const subset = r.candidate.items.filter(x => {
+    if ($('segment').value && x.segment!==$('segment').value) return false;
+    if (filter && ![x.id,x.input,x.group,x.reply,x.segment,x.variant].join(' ').toLowerCase().includes(filter)) return false;
+    const former = before.get(x.id), allPass = cols.every(k=>x[k]);
+    if ($('result').value==='regressed') return cols.some(k=>former[k]&&!x[k]);
+    if ($('result').value==='failure') return !allPass;
+    if ($('result').value==='pass') return allPass;
+    return true;
+  });
+  const resultRows = subset.map(x => {
+    const tr=el('tr'), id=el('th',x.id,'rowhead'); id.scope='row'; tr.append(id,el('td',x.segment));
+    for (const key of cols) tr.append(el('td',x[key]?'Pass':'Fail',x[key]?'check':'check fail'));
+    const cell=el('td'), details=el('details'), body=el('div','','detail-grid');
+    details.append(el('summary','Inspect '+x.id));
+    const a=before.get(x.id);
+    for(const [label,value] of [
+      ['Customer message',x.input], ['Baseline reply',a.reply||'No reply'],
+      ['Candidate reply',x.reply||'No reply'], ['Expected decision',x.expected],
+      ['Candidate decision',x.predicted??'No valid decision'],
+      ['Missing phrases',x.missingPhrases.join(', ')||'None'],
+      ['Prohibited matches',x.forbiddenPhrases.join(', ')||'None'],
+      ['Output shape',x.shape], ['Variant group',x.group+' / '+x.variant]
+    ]) {
+      const field=el('div');
+      field.append(el('span',label),typeof value==='string'?el('p',value):el('pre',JSON.stringify(value,null,2)));
+      body.append(field);
+    }
+    details.append(body); cell.append(details); tr.append(cell);
+    return tr;
+  });
+  if (!resultRows.length) {const tr=el('tr'), td=el('td','No matching cases. Try changing the filters.'); td.colSpan=7;tr.append(td);resultRows.push(tr);}
+  $('rows').replaceChildren(...resultRows);
+  $('count').textContent = subset.length+' of '+r.caseCount+' cases';
+}
+$('segment').addEventListener('change',render);
+$('result').addEventListener('change',render);
+$('search').addEventListener('input',render);
+render();
+</script>
+</body></html>

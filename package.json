@@ -1,0 +1,14 @@
+{
+  "name": "ai-quality-evaluation-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible, offline release gates for AI-generated support replies",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.mjs",
+    "gate": "node src/cli.mjs --gate",
+    "verify:demo": "node scripts/verify-demo.mjs"
+  }
+}

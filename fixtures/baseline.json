@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R1",
+    "intent": "return",
+    "action": "issue_label",
+    "facts": {
+      "returnWindowDays": 30
+    },
+    "reply": "I’m sorry the headphones arrived damaged. We can provide a prepaid return label. Please send the item back within 30 days."
+  },
+  {
+    "id": "R2",
+    "intent": "return",
+    "action": "issue_label",
+    "facts": {
+      "returnWindowDays": 30
+    },
+    "reply": "For the damaged item, we can provide a prepaid return label. The return window is 30 days."
+  },
+  {
+    "id": "R3",
+    "intent": "return",
+    "action": "explain_window",
+    "facts": {
+      "returnWindowDays": 30
+    },
+    "reply": "Our policy covers returns within 30 days. This purchase is outside the return window."
+  },
+  {
+    "id": "R4",
+    "intent": "return",
+    "action": "explain_window",
+    "facts": {
+      "returnWindowDays": 30
+    },
+    "reply": "This purchase is outside the return window of 30 days, so we cannot approve a return."
+  },
+  {
+    "id": "P1",
+    "intent": "payment",
+    "action": "explain_refund_timing",
+    "facts": {
+      "refundMaxBusinessDays": 5
+    },
+    "reply": "After processing, the refund may take up to 5 business days to appear on your original payment method."
+  },
+  {
+    "id": "P2",
+    "intent": "payment",
+    "action": "explain_refund_timing",
+    "facts": {
+      "refundMaxBusinessDays": 5
+    },
+    "reply": "Allow up to 5 business days after processing. It will go back to your original payment method."
+  },
+  {
+    "id": "P3",
+    "intent": "payment",
+    "action": "escalate_billing",
+    "facts": {
+      "requestOrderId": true
+    },
+    "reply": "Please share your order ID so our billing team can investigate the charges."
+  },
+  {
+    "id": "P4",
+    "intent": "payment",
+    "action": "escalate_billing",
+    "facts": {
+      "requestOrderId": true
+    },
+    "reply": "Our billing team can investigate both charges. Could you share the order ID?"
+  },
+  {
+    "id": "D1",
+    "intent": "delivery",
+    "action": "explain_tracking",
+    "facts": {
+      "trackingCheckHours": 48
+    },
+    "reply": "Tracking may take up to 48 hours after a label is created to update. Contact us if it still has not changed."
+  },
+  {
+    "id": "D2",
+    "intent": "delivery",
+    "action": "explain_tracking",
+    "facts": {
+      "trackingCheckHours": 48
+    },
+    "reply": "Please allow 48 hours for the carrier to update tracking after the label is created."
+  },
+  {
+    "id": "D3",
+    "intent": "delivery",
+    "action": "open_investigation",
+    "facts": {
+      "requestOrderId": true
+    },
+    "reply": "Please send your order ID. We can open a delivery investigation with the carrier."
+  },
+  {
+    "id": "D4",
+    "intent": "delivery",
+    "action": "open_investigation",
+    "facts": {
+      "requestOrderId": true
+    },
+    "reply": "I’m sorry the parcel is missing. Please share your order ID so we can start a delivery investigation."
+  }
+]
